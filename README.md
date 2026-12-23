@@ -3,12 +3,12 @@
 Open-source corporate website for **NUVETRAX LIMITED** — a global sourcing, industrial procurement, infrastructure, energy and trade-facilitation company.
 
 **Design direction:** Precision Trade  
-**Status:** Initial application foundation committed; automated verification pending  
+**Status:** Application foundation implemented; automated CI checks and production build verified on 23 December 2026  
 **License:** Apache-2.0
 
 ## Purpose
 
-The website will present NUVETRAX's four business divisions, explain its sourcing and procurement services, and provide clear enquiry pathways for buyers and suppliers.
+The website presents NUVETRAX's four business divisions, explains its sourcing and procurement services, and provides clear enquiry pathways for buyers and suppliers.
 
 The initial release is a corporate information and lead-generation website. It is not a marketplace or procurement execution platform.
 
@@ -35,21 +35,32 @@ Use only approved logo artwork. Do not stretch, rotate, recolour, add effects to
 - [Security and privacy baseline](docs/SECURITY-AND-PRIVACY.md)
 - [Delivery plan](docs/DELIVERY-PLAN.md)
 
-## Proposed stack
+## Stack
 
-Next.js App Router, TypeScript, Tailwind CSS, accessible reusable components, server-side form validation and automated CI checks. Hosting and enquiry-delivery providers remain subject to cost and security review.
+Next.js App Router, React, TypeScript, Tailwind CSS v4, Vitest and ESLint. CI runs dependency installation, linting, type checking, tests and a production build on GitHub Actions.
 
-## Development status
+A committed npm lockfile and `npm ci` workflow are the next reproducibility improvements. Until then, dependency resolution is not fully pinned.
 
-This repository currently contains the project foundation and planning documents. The production application has not yet been implemented. See the delivery plan for milestones and verification gates.
+## Current implementation
 
-## Important operating principles
+The repository contains the responsive corporate site foundation, homepage, division and information pages, brand assets, navigation, footer, metadata, accessibility foundations, tests and CI workflow.
+
+The latest verified workflow is [CI run #7](https://github.com/LloydCoder/nuvetrax-website/actions/runs/51353975205), which passed dependency installation, ESLint, TypeScript, Vitest and the Next.js production build.
+
+This CI result verifies the automated pipeline. It does not substitute for cross-browser, device, visual, accessibility or production-host testing. The site has not been deployed.
+
+## Enquiry and data-handling boundaries
 
 - Do not publish unverified claims, clients, testimonials, certifications, supplier approvals, transaction volumes or facilities.
 - Do not imply that NUVETRAX owns assets shown in illustrative photography.
 - Do not enable file uploads until secure private storage, malware scanning, access controls and retention policies are implemented.
 - Never commit credentials, buyer/supplier submissions, contracts or other confidential business information.
 - Do not introduce paid infrastructure without explicit approval.
+- Keep search indexing disabled until the company confirms its public contact details, legal disclosures, privacy notice, domain and launch readiness.
+
+## Corporate accuracy
+
+Website descriptions reflect the company's intended strategic direction. Do not represent proposed Memorandum changes or new business objects as registered until the relevant CAC process is completed and the updated records are verified.
 
 ## License
 
