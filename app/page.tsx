@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { divisions, engagementSteps } from "@/lib/site";
 
@@ -10,6 +9,35 @@ const capabilities = [
   "Supply-chain support",
   "Trade intelligence"
 ];
+
+const divisionImages: Record<string, { image: string; alt: string; credit: string; href: string }> = {
+  "/divisions/industrial": {
+    image: "https://images.unsplash.com/photo-1764835994645-3faa2c40f708?auto=format&fit=crop&w=1000&q=85",
+    alt: "Precision machinery and automated production equipment inside a factory",
+    credit: "Photo: Xing Bowen / Unsplash",
+    href: "https://unsplash.com/photos/industrial-machinery-in-a-large-factory-setting-mMgC9U15XR0"
+  },
+  "/divisions/infrastructure": {
+    image: "https://images.unsplash.com/photo-1724113595861-93b16bc264a5?auto=format&fit=crop&w=1000&q=85",
+    alt: "Tower crane and building structure at an active construction site",
+    credit: "Photo: Chad Montgomery / Unsplash",
+    href: "https://unsplash.com/photos/a-crane-is-standing-in-front-of-a-building-under-construction-rjnLNuJFins"
+  },
+  "/divisions/energy": {
+    image: "https://images.unsplash.com/photo-1630770147528-3c38bc9e05a6?auto=format&fit=crop&w=1000&q=85",
+    alt: "Rows of solar panels generating renewable electricity",
+    credit: "Photo: Michael Förtsch / Unsplash",
+    href: "https://unsplash.com/photos/solar-panels-on-green-grass-field-under-blue-sky-during-daytime-rZL_9d_bqSE"
+  },
+  "/divisions/global": {
+    image: "https://images.unsplash.com/photo-1776805860860-24bebf6c6e41?auto=format&fit=crop&w=1000&q=85",
+    alt: "Commercial port with container cranes and freight vessels",
+    credit: "Photo: Ernesto Samaniego / Unsplash",
+    href: "https://unsplash.com/photos/industrial-port-with-large-cranes-and-shipping-containers-kOHCwGt68k8"
+  }
+};
+
+const heroImage = "https://images.unsplash.com/photo-1759503452557-6cddb2a7f4a1?auto=format&fit=crop&w=1800&q=88";
 
 export default function HomePage() {
   return (
@@ -31,16 +59,14 @@ export default function HomePage() {
               A focused partner for complex sourcing requirements.
             </div>
           </div>
-          <div className="hero-visual" aria-label="Industrial engineering and global supply-chain imagery">
-            <Image
-              src="/images/industrial-supply-placeholder.svg"
-              alt="Abstract illustration of industrial structures and connected global supply routes"
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 48vw"
-              className="hero-image"
-            />
-            <div className="visual-caption"><span>01 / 04</span><span>SUPPLY. CONNECTED.</span></div>
+          <div
+            className="hero-visual hero-photo"
+            role="img"
+            aria-label="Industrial waterfront with cranes, vessels and commercial freight infrastructure"
+            style={{ backgroundImage: `linear-gradient(180deg, rgba(9, 25, 42, .04) 30%, rgba(9, 25, 42, .68) 100%), url("${heroImage}")` }}
+          >
+            <div className="visual-caption"><span>GLOBAL NETWORKS</span><span>SUPPLY. CONNECTED.</span></div>
+            <a className="photo-credit" href="https://unsplash.com/photos/industrial-waterfront-with-cranes-and-barges-6VRCtQVuJ0c" target="_blank" rel="noreferrer">Photo: Mike Hindle / Unsplash</a>
           </div>
         </div>
       </section>
@@ -61,16 +87,28 @@ export default function HomePage() {
             <p>Distinct sourcing specialisms, coordinated through a consistent and accountable engagement process.</p>
           </div>
           <div className="division-grid">
-            {divisions.map((division) => (
-              <article className="division-card" key={division.number}>
-                <div className="division-card-top"><span>{division.number}</span><span aria-hidden="true">↗</span></div>
-                <p className="card-kicker">{division.descriptor}</p>
-                <h3>{division.name}</h3>
-                <p>{division.description}</p>
-                <Link href={division.href} aria-label={`Explore ${division.name}`}>Explore division <span aria-hidden="true">→</span></Link>
-              </article>
-            ))}
+            {divisions.map((division) => {
+              const visual = divisionImages[division.href];
+              return (
+                <article className="division-card" key={division.number}>
+                  <div
+                    className="division-card-image"
+                    role="img"
+                    aria-label={visual.alt}
+                    style={{ backgroundImage: `linear-gradient(180deg, rgba(12, 31, 50, .02), rgba(12, 31, 50, .24)), url("${visual.image}")` }}
+                  >
+                    <span>{division.number}</span>
+                    <a href={visual.href} target="_blank" rel="noreferrer" aria-label={`View image source: ${visual.credit}`}>↗</a>
+                  </div>
+                  <p className="card-kicker">{division.descriptor}</p>
+                  <h3>{division.name}</h3>
+                  <p>{division.description}</p>
+                  <Link href={division.href} aria-label={`Explore ${division.name}`}>Explore division <span aria-hidden="true">→</span></Link>
+                </article>
+              );
+            })}
           </div>
+          <p className="image-credit-note">Editorial photography: Unsplash contributors. Images illustrate the sectors and do not represent NUVETRAX-owned facilities or completed projects.</p>
         </div>
       </section>
 
