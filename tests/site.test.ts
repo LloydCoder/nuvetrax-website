@@ -21,26 +21,17 @@ describe("NUVETRAX site content", () => {
     expect(engagementSteps).toContain("Obtain buyer approval");
     expect(engagementSteps[0]).toBe("Define the requirement");
   });
-  it("generates every corporate information and division route", async () => {
+  it("declares every corporate information and division route", () => {
     const routeSource = readFileSync("app/[...slug]/page.tsx", "utf8");
     expect(routeSource).toContain("Object.keys(pages)");
-    expect(routeSource).toEqual(expect.stringContaining(
-      "about",
-      "divisions",
-      "services",
-      "industries",
-      "buyers",
-      "suppliers",
-      "insights",
-      "contact",
-      "corporate-information",
-      "privacy",
-      "terms",
-      "divisions/industrial",
-      "divisions/infrastructure",
-      "divisions/energy",
-      "\"divisions/global\""
-    ));
+    const expectedSlugs = [
+      "about", "divisions", "services", "industries", "buyers", "suppliers",
+      "insights", "contact", "corporate-information", "privacy", "terms",
+      "divisions/industrial", "divisions/infrastructure", "divisions/energy", "divisions/global"
+    ];
+    for (const slug of expectedSlugs) {
+      expect(routeSource).toContain(`"${slug}"`);
+    }
   });
 
 });
