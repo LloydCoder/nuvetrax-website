@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   description:
     "Industrial procurement, infrastructure sourcing, energy systems and international trade facilitation — coordinated through one business partner.",
   applicationName: "NUVETRAX",
+  icons: { icon: "/favicon.svg" },
   robots: {
     index: false,
     follow: false
