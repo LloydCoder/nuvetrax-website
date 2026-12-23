@@ -182,3 +182,76 @@ h1 em, h2 em { color: var(--bronze-deep); font-style: normal; }
 .footer-legal-links { display: flex; flex-wrap: wrap; gap: 18px; color: #b9c5d0; font-size: 10px; }
 .footer-legal-links a:hover { color: #e1c18b; }
 .footer-legal-links a:focus-visible { outline-color: #e1c18b; }
+
+
+/* Editorial photography system */
+.hero-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.12);
+  pointer-events: none;
+}
+.photo-credit {
+  position: absolute;
+  right: 18px;
+  bottom: 54px;
+  z-index: 2;
+  color: rgba(255,255,255,.82);
+  font-size: 9px;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
+}
+.photo-credit:hover { color: white; text-decoration: underline; }
+.division-card { padding: 0 0 26px; }
+.division-card-image {
+  position: relative;
+  height: 176px;
+  overflow: hidden;
+  background-color: #d7e0e8;
+  background-size: cover;
+  background-position: center;
+}
+.division-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,25,40,.28));
+  pointer-events: none;
+}
+.division-card-image > span,
+.division-card-image > a {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  color: white;
+  font-size: 11px;
+  font-weight: 750;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
+}
+.division-card-image > span { left: 16px; }
+.division-card-image > a { right: 16px; font-size: 15px; }
+.division-card .card-kicker,
+.division-card h3,
+.division-card > p:not(.card-kicker),
+.division-card > a {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.division-card .card-kicker { margin-top: 23px; }
+.division-card > p:not(.card-kicker) { min-height: 74px; }
+.image-credit-note {
+  margin: 18px 0 0;
+  color: #738194;
+  font-size: 10px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .division-card-image { height: 210px; }
+  .division-card { min-height: 0; padding-bottom: 24px; }
+}
