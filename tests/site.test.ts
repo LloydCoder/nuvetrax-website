@@ -33,5 +33,11 @@ describe("NUVETRAX site content", () => {
       expect(routeSource).toContain(`"${slug}"`);
     }
   });
+  it("keeps navigation available across tablet and mobile breakpoints", () => {
+    const stylesheet = readFileSync("app/globals.css", "utf8");
+    const tabletBreakpoint = stylesheet.match(/@media \\(max-width: 1050px\\) \\{([\\s\\S]*?)\\n\\}/);
+    expect(tabletBreakpoint?.[1]).toContain(".mobile-nav { display: block;");
+    expect(stylesheet).toContain("@media (max-width: 700px)");
+  });
 
 });
