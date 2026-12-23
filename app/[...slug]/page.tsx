@@ -103,12 +103,14 @@ const pages: Partial<Record<string, PageContent>> = {
   }
 };
 
+export const contentPageSlugs = Object.keys(pages);
+
 function getPageContent(slug: string[]) {
   return pages[slug.join("/")];
 }
 
 export function generateStaticParams() {
-  return Object.keys(pages).map((key) => ({ slug: key.split("/") }));
+  return contentPageSlugs.map((key) => ({ slug: key.split("/") }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
