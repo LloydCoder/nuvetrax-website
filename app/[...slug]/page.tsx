@@ -10,7 +10,7 @@ type PageContent = {
   points: string[];
 };
 
-const pages: Record<string, PageContent> = {
+const pages: Partial<Record<string, PageContent>> = {
   about: {
     eyebrow: "ABOUT NUVETRAX",
     title: "A focused partner for global sourcing.",
