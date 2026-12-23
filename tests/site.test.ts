@@ -21,7 +21,7 @@ describe("NUVETRAX site content", () => {
     expect(engagementSteps[0]).toBe("Define the requirement");
   });
   it("generates every corporate information and division route", async () => {
-    const { contentPageSlugs } = await import("../lib/site");
+    const { contentPageSlugs } = await import("../app/[...slug]/page");
     expect(contentPageSlugs).toEqual(expect.arrayContaining([
       "about",
       "divisions",
