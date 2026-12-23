@@ -27,6 +27,8 @@ jobs:
         run: npm install --global npm@11.6.0
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Audit dependency vulnerabilities
+        run: npm audit --audit-level=high
       - name: Run lint
         run: npm run lint
       - name: Check types
