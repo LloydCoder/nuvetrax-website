@@ -30,7 +30,7 @@ describe("NUVETRAX site content", () => {
       "divisions/industrial", "divisions/infrastructure", "divisions/energy", "divisions/global"
     ];
     for (const slug of expectedSlugs) {
-      const key = slug.includes("/") ? `"${slug}"` : `${slug}:`;
+      const key = slug.includes("/") || slug.includes("-") ? `"${slug}":` : `${slug}:`;
       expect(routeSource).toContain(key);
     }
   });
