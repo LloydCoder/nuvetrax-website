@@ -1,8 +1,11 @@
 # NUVETRAX Website Security and Privacy Baseline
 
-**Status:** Required implementation controls
+**Status:** Baseline controls partially implemented; release verification outstanding  
+**Last reviewed:** 23 December 2026
 
 ## 1. Security objectives
+
+Use the current [OWASP Top 10:2025](https://owasp.org/Top10/2025/) as an awareness baseline, not as a substitute for threat modelling, secure design review or verification.
 
 Protect website integrity, enquiry confidentiality, company credentials and visitor privacy. Treat all public form input and uploaded content as untrusted.
 
@@ -45,6 +48,16 @@ Never execute uploaded files or render untrusted HTML/SVG inline.
 
 ## 5. Application and platform controls
 
+Implemented in the current repository:
+- Disable the framework's `X-Powered-By` header.
+- Set baseline `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` and `Content-Security-Policy` response headers.
+- Keep crawler indexing disabled through metadata and a generated `robots.txt` policy while the site is pre-launch.
+- Use Next.js font optimisation so font files are served as application assets rather than requiring browser requests to Google Fonts.
+
+These settings are code-level baselines only. Verify the actual response headers and CSP against a production deployment before launch. The current CSP allows inline scripts and styles for framework compatibility; it is not a nonce-based strict CSP. Review whether this can be tightened after browser/runtime testing.
+
+
+
 - Keep framework and dependencies patched.
 - Use HTTPS in production.
 - Configure secure headers, including an appropriate Content Security Policy.
@@ -69,6 +82,12 @@ Do not publish private buyer or supplier submissions, contact details or commerc
 
 Log security-relevant events without recording passwords, tokens, full RFQ contents or unnecessary personal data. Define who receives alerts, how credentials are revoked, how affected data is contained, and how incidents are assessed and documented.
 
-## 8. Release gate
+## 8. Current feature boundary
+
+The current site is informational. It does not intentionally provide a buyer/supplier submission form, customer account, payment flow or document upload. Do not imply that a visitor has submitted an enquiry through the site. The Contact page is informational until the official public contact channel is confirmed.
+
+The initial privacy and terms pages are publication drafts. They must be reviewed and completed with the actual data-controller contact, hosting/provider disclosures, processing purposes, lawful bases, retention, data-subject request channel and applicable contract terms before launch or before any personal data is collected.
+
+## 9. Release gate
 
 Do not launch public enquiry collection until server-side validation, abuse protection, privacy disclosures, secure delivery/storage and operational ownership have been tested. Do not enable file uploads in v1.
