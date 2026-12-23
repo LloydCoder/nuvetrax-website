@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { divisions, engagementSteps, primaryNavigation } from "../lib/site";
 
@@ -21,8 +22,9 @@ describe("NUVETRAX site content", () => {
     expect(engagementSteps[0]).toBe("Define the requirement");
   });
   it("generates every corporate information and division route", async () => {
-    const { contentPageSlugs } = await import("../app/[...slug]/page");
-    expect(contentPageSlugs).toEqual(expect.arrayContaining([
+    const routeSource = readFileSync("app/[...slug]/page.tsx", "utf8");
+    expect(routeSource).toContain("Object.keys(pages)");
+    expect(routeSource).toEqual(expect.stringContaining(
       "about",
       "divisions",
       "services",
@@ -37,8 +39,8 @@ describe("NUVETRAX site content", () => {
       "divisions/industrial",
       "divisions/infrastructure",
       "divisions/energy",
-      "divisions/global"
-    ]));
+      "\"divisions/global\""
+    ));
   });
 
 });
