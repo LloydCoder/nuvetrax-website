@@ -1,6 +1,6 @@
 # NUVETRAX Website Delivery Plan
 
-**Status:** Foundation implemented; release preparation in progress  
+**Status:** Corporate website implementation in pre-launch verification  
 **Last reviewed:** 23 December 2026
 
 ## Phase 0 — Foundation
@@ -22,8 +22,8 @@
 - [x] Implement responsive header, footer and navigation.
 - [x] Establish typography and responsive page foundations.
 - [ ] Commit npm lockfile and move CI to deterministic `npm ci`.
-- [ ] Add dependency vulnerability and secret scanning gates.
-- [ ] Complete visual and keyboard review of navigation and shared components.
+- [x] Add high-severity npm dependency audit to CI.\n- [x] Configure weekly Dependabot updates for npm and GitHub Actions.\n- [ ] Enable and verify secret scanning where repository settings permit.
+- [x] Correct tablet breakpoint so mobile navigation remains available when desktop navigation is hidden.\n- [ ] Complete visual and keyboard review of navigation and shared components.
 
 ## Phase 2 — Corporate pages
 
@@ -48,11 +48,11 @@
 ## Phase 4 — Verification
 
 - [x] Automated lint, type-check, unit-test and production-build gates pass in CI.
-- [ ] Add end-to-end tests for key journeys.
+- [x] Add unit-level regression checks for corporate routes and responsive navigation breakpoint declarations.\n- [ ] Add browser-based end-to-end tests for key journeys.
 - [ ] Complete WCAG 2.2 AA-oriented accessibility review.
 - [ ] Complete responsive and cross-browser testing.
-- [ ] Verify SEO metadata, sitemap, robots and canonical behaviour.
-- [ ] Complete dependency and application security review.
+- [x] Add noindex metadata and crawlable robots policy for pre-launch.\n- [ ] Configure canonical URLs and sitemap after official domain is confirmed.
+- [ ] Complete dependency and application security review, including production response-header verification.
 - [ ] Verify every public claim, address, contact and legal statement.
 - [ ] Complete manual production-like smoke tests.
 
@@ -73,7 +73,7 @@
 - Public contact channel and enquiry owner are not confirmed.
 - Privacy and terms pages are initial informational drafts, not legal advice or a substitute for Nigeria Data Protection Act compliance review.
 - No online enquiry form, persistent personal-data collection, file upload, account, or payment feature is enabled.
-- npm lockfile is not committed; CI still uses `npm install`, not `npm ci`.
+- npm lockfile is not committed; CI still uses `npm install`, not `npm ci`.\n- Latest code changes are awaiting the final CI run; do not treat earlier green runs as verification of the current HEAD.
 - Full accessibility, cross-browser, visual and production-host verification is outstanding.
 - Final CSP should be tested against the deployed build; the current policy permits inline scripts/styles for framework compatibility and is not a strict nonce-based policy.
 
