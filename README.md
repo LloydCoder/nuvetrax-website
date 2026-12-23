@@ -3,7 +3,7 @@
 Open-source corporate website for **NUVETRAX LIMITED** — a global sourcing, industrial procurement, infrastructure, energy and trade-facilitation company.
 
 **Design direction:** Precision Trade  
-**Status:** Foundation documentation in progress  
+**Status:** Initial application foundation committed; automated verification pending  
 **License:** Apache-2.0
 
 ## Purpose
