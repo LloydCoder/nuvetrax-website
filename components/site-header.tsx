@@ -20,6 +20,15 @@ export function SiteHeader() {
             <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}
         </nav>
+        <details className="mobile-nav">
+          <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">＋</span></summary>
+          <nav aria-label="Mobile navigation">
+            {primaryNavigation.map((item) => (
+              <Link key={item.href} href={item.href}>{item.label}</Link>
+            ))}
+            <Link href="/contact">Discuss a project ↗</Link>
+          </nav>
+        </details>
         <Link className="button button-small header-cta" href="/contact">
           Discuss a project <span aria-hidden="true">↗</span>
         </Link>
