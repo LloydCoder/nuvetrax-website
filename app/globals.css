@@ -104,6 +104,7 @@ h1 em, h2 em { color: var(--bronze-deep); font-style: normal; }
 
 @media (max-width: 1050px) {
   .desktop-nav { display: none; }
+  .mobile-nav { display: block; margin-left: auto; }
   .hero-grid { gap: 30px; }
   .division-grid { grid-template-columns: repeat(2, 1fr); }
   .division-card:nth-child(3) { border-left: 1px solid var(--line); }
