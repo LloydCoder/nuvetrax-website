@@ -24,7 +24,7 @@ export function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} NUVETRAX LIMITED. All rights reserved.</span>
-        <span>Corporate website</span>
+        <nav aria-label="Legal navigation" className="footer-legal-links"><Link href="/corporate-information">Corporate information</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
       </div>
     </footer>
   );
