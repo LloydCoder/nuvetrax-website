@@ -20,4 +20,25 @@ describe("NUVETRAX site content", () => {
     expect(engagementSteps).toContain("Obtain buyer approval");
     expect(engagementSteps[0]).toBe("Define the requirement");
   });
+  it("generates every corporate information and division route", async () => {
+    const { contentPageSlugs } = await import("../lib/site");
+    expect(contentPageSlugs).toEqual(expect.arrayContaining([
+      "about",
+      "divisions",
+      "services",
+      "industries",
+      "buyers",
+      "suppliers",
+      "insights",
+      "contact",
+      "corporate-information",
+      "privacy",
+      "terms",
+      "divisions/industrial",
+      "divisions/infrastructure",
+      "divisions/energy",
+      "divisions/global"
+    ]));
+  });
+
 });
