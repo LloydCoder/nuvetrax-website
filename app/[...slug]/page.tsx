@@ -77,6 +77,24 @@ const pages: Partial<Record<string, PageContent>> = {
     intro: "Sourcing support for energy systems, electrical infrastructure and renewable-energy projects.",
     points: ["Solar equipment sourcing", "Energy storage procurement", "Inverter and power systems", "Electrical infrastructure procurement", "Renewable project procurement"]
   },
+  "corporate-information": {
+    eyebrow: "CORPORATE INFORMATION",
+    title: "Company information and engagement principles.",
+    intro: "NUVETRAX LIMITED is a Nigerian private company limited by shares. Public company particulars and statutory status should be checked against current Corporate Affairs Commission records.",
+    points: ["Registered name: NUVETRAX LIMITED", "Registration number: RC 10087464", "Company type: Private company limited by shares", "Business enquiries are subject to written scope and agreed terms", "Regulated or specialist services are undertaken only where appropriately authorised or through qualified providers"]
+  },
+  privacy: {
+    eyebrow: "PRIVACY",
+    title: "Privacy and information handling.",
+    intro: "This website is an informational corporate website. It does not currently provide an online enquiry form, customer account, file upload or payment facility. Do not send confidential, personal or commercially sensitive information through an unapproved channel.",
+    points: ["The site is not intended to collect procurement submissions at this stage", "No file upload or customer portal is currently provided", "Technical hosting logs may be processed by the eventual hosting provider to operate and secure the website", "If enquiry functionality or analytics is introduced, this notice must be updated before collection begins", "Privacy requests and the final data-controller contact channel will be published after the company confirms its official contact details"]
+  },
+  terms: {
+    eyebrow: "WEBSITE TERMS",
+    title: "Terms of use.",
+    intro: "This website provides general information about NUVETRAX LIMITED and its intended sourcing, procurement and trade-facilitation activities. Website content is not a quotation, offer, contract, professional certification or guarantee of supplier or product performance.",
+    points: ["Any engagement is subject to a separately agreed written scope and contract", "Buyers retain approval over suppliers, prices and transaction terms unless expressly agreed otherwise", "Supplier introductions or information are not a guarantee, certification or endorsement", "NUVETRAX does not represent itself as a customs broker, carrier, insurer, lender, payment provider, testing laboratory or certification body merely by coordinating an engagement", "Third-party product, supplier and market information should be independently assessed before a transaction", "Website content may be updated or withdrawn without notice", "Applicable law and dispute provisions must be set out in the signed agreement governing a specific engagement"]
+  },
   "divisions/global": {
     eyebrow: "DIVISION 04",
     title: "NUVETRAX Global",
