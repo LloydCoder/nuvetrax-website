@@ -67,7 +67,17 @@
 - [ ] Enable indexing only after launch approval.
 - [ ] Launch only after all release gates pass.
 
-## Current release blockers\n\n- Official domain and DNS are not confirmed.\n- Public contact channel and enquiry owner are not confirmed.\n- Privacy and terms pages are initial informational drafts, not legal advice or a substitute for Nigeria Data Protection Act compliance review.\n- No online enquiry form, persistent personal-data collection, file upload, account, or payment feature is enabled.\n- npm lockfile is not committed; CI still uses `npm install`, not `npm ci`.\n- Full accessibility, cross-browser, visual and production-host verification is outstanding.\n- Final CSP should be tested against the deployed build; the current policy permits inline scripts/styles for framework compatibility and is not a strict nonce-based policy.\n\n## Verification record
+## Current release blockers
+
+- Official domain and DNS are not confirmed.
+- Public contact channel and enquiry owner are not confirmed.
+- Privacy and terms pages are initial informational drafts, not legal advice or a substitute for Nigeria Data Protection Act compliance review.
+- No online enquiry form, persistent personal-data collection, file upload, account, or payment feature is enabled.
+- npm lockfile is not committed; CI still uses `npm install`, not `npm ci`.
+- Full accessibility, cross-browser, visual and production-host verification is outstanding.
+- Final CSP should be tested against the deployed build; the current policy permits inline scripts/styles for framework compatibility and is not a strict nonce-based policy.
+
+## Verification record
 
 The following GitHub Actions runs passed the automated quality workflow:
 
