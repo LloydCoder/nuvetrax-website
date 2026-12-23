@@ -62,12 +62,12 @@
 - [ ] Confirm hosting cost and obtain approval before any paid commitment.
 - [ ] Configure HTTPS and production secrets.
 - [ ] Run production build and smoke tests on the selected host.
-- [ ] Publish privacy and legal pages.
+- [x] Add initial privacy and website-terms pages; legal review and company-specific finalisation remain mandatory before public launch.
 - [ ] Confirm CAC/company particulars and public-facing legal disclosures.
 - [ ] Enable indexing only after launch approval.
 - [ ] Launch only after all release gates pass.
 
-## Verification record
+## Current release blockers\n\n- Official domain and DNS are not confirmed.\n- Public contact channel and enquiry owner are not confirmed.\n- Privacy and terms pages are initial informational drafts, not legal advice or a substitute for Nigeria Data Protection Act compliance review.\n- No online enquiry form, persistent personal-data collection, file upload, account, or payment feature is enabled.\n- npm lockfile is not committed; CI still uses `npm install`, not `npm ci`.\n- Full accessibility, cross-browser, visual and production-host verification is outstanding.\n- Final CSP should be tested against the deployed build; the current policy permits inline scripts/styles for framework compatibility and is not a strict nonce-based policy.\n\n## Verification record
 
 The following GitHub Actions runs passed the automated quality workflow:
 
