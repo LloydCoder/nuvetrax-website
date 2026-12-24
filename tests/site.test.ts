@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { contentPageSlugs } from "../app/[...slug]/page";
 import { divisions, engagementSteps, primaryNavigation } from "../lib/site";
 
 describe("NUVETRAX site content", () => {
@@ -22,17 +23,12 @@ describe("NUVETRAX site content", () => {
   });
 
   it("declares every corporate information and division route", () => {
-    const routeSource = readFileSync("app/[...slug]/page.tsx", "utf8");
-    expect(routeSource).toContain("Object.keys(pages)");
-    const expectedSlugs = [
+    expect(contentPageSlugs).toEqual(expect.arrayContaining([
       "about", "divisions", "services", "industries", "buyers", "suppliers",
       "insights", "contact", "corporate-information", "privacy", "terms",
       "divisions/industrial", "divisions/infrastructure", "divisions/energy", "divisions/global"
-    ];
-    for (const slug of expectedSlugs) {
-      const key = slug.includes("/") || slug.includes("-") ? `"${slug}":` : `${slug}:`;
-      expect(routeSource).toContain(key);
-    }
+    ]));
+    expect(new Set(contentPageSlugs).size).toBe(contentPageSlugs.length);
   });
 
   it("keeps navigation available across tablet and mobile breakpoints", () => {
@@ -42,6 +38,7 @@ describe("NUVETRAX site content", () => {
     expect(tabletStart).toBeGreaterThanOrEqual(0);
     expect(mobileStart).toBeGreaterThan(tabletStart);
     const tabletRules = stylesheet.slice(tabletStart, mobileStart);
+    expect(tabletRules).toContain(".desktop-nav { display: none;");
     expect(tabletRules).toContain(".mobile-nav { display: block;");
     expect(stylesheet).toContain("@media (max-width: 700px)");
   });
