@@ -1,0 +1,55 @@
+name: NPOS Foundation CI
+
+on:
+  push:
+    branches: [feat/npos-secure-foundation]
+    paths:
+      - 'apps/npos/**'
+      - '.github/workflows/npos-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/npos/**'
+      - '.github/workflows/npos-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npos-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/npos
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/npos/.nvmrc
+      - name: Pin npm
+        run: npm install --global npm@11.6.0
+      - name: Generate candidate lockfile and install
+        run: npm install --no-audit --no-fund
+      - name: Preserve candidate lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: npos-candidate-package-lock
+          path: apps/npos/package-lock.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify strict dependency tree
+        run: npm ls
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+      - name: Run foundation tests
+        run: npm test
+      - name: Type check
+        run: npm run typecheck
+      - name: Build isolated NPOS application
+        run: npm run build
