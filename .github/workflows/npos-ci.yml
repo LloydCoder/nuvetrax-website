@@ -1,0 +1,67 @@
+name: NPOS Foundation CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/npos/**'
+      - '.github/workflows/npos-ci.yml'
+  push:
+    branches: [feat/npos-secure-foundation]
+    paths:
+      - 'apps/npos/**'
+      - '.github/workflows/npos-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npos-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/npos
+    steps:
+      - name: Check out source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: apps/npos/.nvmrc
+      - name: Pin npm
+        run: npm install --global npm@11.6.0
+      - name: Require committed deterministic lockfile
+        run: |
+          test -s package-lock.json || {
+            echo "::error::apps/npos/package-lock.json is required; run the lockfile bootstrap workflow."
+            exit 1
+          }
+      - name: Install exact dependency tree
+        run: npm ci --no-audit --no-fund
+      - name: Verify strict dependency tree
+        run: npm ls
+      - name: Capture full dependency audit report
+        run: npm audit --json > npm-audit.json || true
+      - name: Preserve dependency audit report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: npos-dependency-audit
+          path: apps/npos/npm-audit.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Run foundation tests
+        run: npm test
+      - name: Type check
+        run: npm run typecheck
+      - name: Build isolated NPOS application
+        run: npm run build
+      - name: Verify build does not modify tracked source
+        run: git diff --exit-code -- apps/npos
+      - name: Enforce high and critical vulnerability gate
+        run: node -e "const a=require('./npm-audit.json'); const v=a.metadata?.vulnerabilities||{}; console.log(v); if ((v.high||0)>0 || (v.critical||0)>0) process.exit(1)"
