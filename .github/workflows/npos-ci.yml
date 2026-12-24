@@ -1,13 +1,13 @@
 name: NPOS Foundation CI
 
 on:
-  push:
-    branches: [feat/npos-secure-foundation]
+  pull_request:
+    branches: [main]
     paths:
       - 'apps/npos/**'
       - '.github/workflows/npos-ci.yml'
-  pull_request:
-    branches: [main]
+  push:
+    branches: [feat/npos-secure-foundation]
     paths:
       - 'apps/npos/**'
       - '.github/workflows/npos-ci.yml'
@@ -27,29 +27,28 @@ jobs:
         working-directory: apps/npos
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: apps/npos/.nvmrc
       - name: Pin npm
         run: npm install --global npm@11.6.0
-      - name: Generate candidate lockfile and install
-        run: npm install --no-audit --no-fund
-      - name: Preserve candidate lockfile for review
-        uses: actions/upload-artifact@v4
-        with:
-          name: npos-candidate-package-lock
-          path: apps/npos/package-lock.json
-          if-no-files-found: error
-          retention-days: 3
+      - name: Require committed deterministic lockfile
+        run: |
+          test -s package-lock.json || {
+            echo "::error::apps/npos/package-lock.json is required; run the lockfile bootstrap workflow."
+            exit 1
+          }
+      - name: Install exact dependency tree
+        run: npm ci --no-audit --no-fund
       - name: Verify strict dependency tree
         run: npm ls
-      - name: Capture dependency audit report
+      - name: Capture full dependency audit report
         run: npm audit --json > npm-audit.json || true
       - name: Preserve dependency audit report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: npos-dependency-audit
           path: apps/npos/npm-audit.json
