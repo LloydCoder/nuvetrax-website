@@ -1,0 +1,69 @@
+name: NPOS Lockfile Bootstrap
+
+on:
+  push:
+    branches: [feat/npos-secure-foundation]
+    paths:
+      - 'apps/npos/package.json'
+      - 'apps/npos/.nvmrc'
+      - '.github/workflows/npos-lockfile-bootstrap.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npos-lockfile-bootstrap-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    if: github.repository == 'LloydCoder/nuvetrax-website'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/npos
+    steps:
+      - name: Check out source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: apps/npos/.nvmrc
+      - name: Pin npm
+        run: npm install --global npm@11.6.0
+      - name: Generate lockfile without lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install exact dependency tree
+        run: npm ci --no-audit --no-fund
+      - name: Verify strict dependency tree
+        run: npm ls
+      - name: Capture full dependency audit report
+        run: npm audit --json > npm-audit.json || true
+      - name: Preserve dependency audit report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: npos-bootstrap-dependency-audit
+          path: apps/npos/npm-audit.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Run foundation tests
+        run: npm test
+      - name: Type check
+        run: npm run typecheck
+      - name: Build isolated NPOS application
+        run: npm run build
+      - name: Enforce high and critical vulnerability gate
+        run: node -e "const a=require('./npm-audit.json'); const v=a.metadata?.vulnerabilities||{}; console.log(v); if ((v.high||0)>0 || (v.critical||0)>0) process.exit(1)"
+      - name: Commit verified lockfile
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/npos/package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "build(npos): add deterministic npm lockfile"
+            git push origin HEAD:feat/npos-secure-foundation
+          else
+            echo "Lockfile is already current."
+          fi
